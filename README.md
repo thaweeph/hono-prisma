@@ -26,7 +26,7 @@ To run:
 bun run dev
 ```
 
-ติดตั้ง Prisma CLI สำหรับสั่งงานเกี่ยวกับ Schema
+## ติดตั้ง Prisma CLI สำหรับสั่งงานเกี่ยวกับ Schema
 
 ```sh
 bun install -D prisma
@@ -36,7 +36,7 @@ bun install -D prisma
 bunx prisma init
 ```
 
-ติดตั้ง Prisma Client สำหรับการใช้ร่วมกับ Runtime
+## ติดตั้ง Prisma Client สำหรับการใช้ร่วมกับ Runtime
 
 ```sh
 bun install -D @prisma/client
