@@ -5,6 +5,9 @@ import { prettyJSON } from 'hono/pretty-json'
 import { poweredBy } from 'hono/powered-by'
 // import { getPosts, getPost, createPost, Post } from './model'
 import { logger } from 'hono/logger'
+import * as modelKob from './models/kob'
+
+import { bearerAuth } from 'hono/bearer-auth'
 
 const app = new Hono()
 
@@ -16,6 +19,13 @@ app.use(logger())
 app.get('/', (c) => c.text('Pretty Blog API'))
 app.use(prettyJSON())
 app.notFound((c) => c.json({ message: 'Not Found', ok: false }, 404))
+
+// app.get('/xxx', (c) => {
+//   let kob1 =  modelKob.getKob(c)
+//     let xxx =  modelKob.getKobxx(c)
+//     return c.json({kob1, xxx})
+// })
+
 
 // type Bindings = {
 //   USERNAME: string
@@ -71,8 +81,11 @@ apiV1.post(
   //   })
   //   return auth(c, next)
   // },
-  (c) => {
-    return c.json({ message: 'Kob is here!' })
+   (c) => {
+    let kob1 =  modelKob.getKob(c)
+    let xxx =  modelKob.getKobxx(c)
+    return c.json({kob1, xxx})
+    // return c.json({ message: 'Kob is here!' })
     // const post = await c.req.json<Post>()
     // const ok = createPost({ post })
     // return c.json({ ok })
@@ -80,5 +93,20 @@ apiV1.post(
 )
 
 app.route('/api/v1', apiV1)
+
+// const token = process.env.ACCESS_TOKEN
+const apiV2 = new Hono()
+// apiV2.use('/posts/*', cors())
+apiV2.use('*', cors())
+apiV2.use(
+  '*',
+  bearerAuth({ token: process.env.ACCESS_TOKEN})
+)
+
+apiV2.post('/kob', (c) => {
+  return c.json({ message: 'Kob V2 is here!' })
+})
+
+app.route('/api/v2', apiV2)
 
 export default app
