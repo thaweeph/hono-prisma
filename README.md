@@ -1,6 +1,6 @@
-# (hono getting started website)[https://hono.dev/docs/getting-started/bun]
+# [hono getting started website](https://hono.dev/docs/getting-started/bun)
 
-# (bun the official website)[https://bun.com/guides/ecosystem/hono]
+# [bun the official website](https://bun.com/guides/ecosystem/hono)
 
 ## Setup a new project
 
